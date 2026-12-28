@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记与兴趣 · 三维关系图谱</title>
+<style>
+:root{color-scheme:dark;--page:#0d1018;--panel:#131722;--view:#0d121e;--line:#2a3244;--quiet:#a6b0c3;--text:#edf1fa;--accent:#afc6f2;--mono:Consolas,"Cascadia Mono",monospace;--sans:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:14px/1.55 var(--sans)}h1,h2,p{margin:0}button,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:#192030;border-radius:7px}button{cursor:pointer}button:hover,select:hover{background:#242d40;border-color:#52647e}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #bed4ff;outline-offset:2px}button:disabled{opacity:.38;cursor:default}[hidden]{display:none!important}
+.page{max-width:1660px;margin:auto;padding:32px clamp(16px,3vw,48px) 18px}.mast{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.kicker,.section-label{color:var(--accent);font-size:12px;letter-spacing:.16em;font-weight:650}.kicker{display:flex;align-items:center;gap:10px;margin-bottom:7px}.kicker::before{content:"";width:10px;height:10px;border:1px solid #a8c0ec;border-radius:50%;box-shadow:0 0 0 3px #a8c0ec22}.mast h1{font:600 clamp(30px,4vw,48px)/1.16 "Songti SC","SimSun",serif;letter-spacing:.04em}.subtitle{color:var(--quiet);margin-top:8px}.stats{display:flex;gap:24px;flex-shrink:0;margin:0}.stats div{padding-left:15px;border-left:1px solid var(--line)}.stats dt{color:var(--quiet);font-size:12px}.stats dd{margin:0;font:400 26px/1.15 var(--mono);color:#e5ebf8}
+.workspace{display:grid;grid-template-columns:190px minmax(0,1fr) 284px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-height:620px}.rail,.inspector{padding:19px 15px;min-width:0}.rail{border-right:1px solid var(--line)}.inspector{border-left:1px solid var(--line);display:flex;flex-direction:column}.rail h2,.inspector h2{font-size:15px}.rail-head,.inspector-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}.text-button{background:none;border-color:transparent;color:var(--accent);padding:2px 5px;font-size:12px;white-space:nowrap}
+.themes{display:grid;gap:4px}.theme{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:7px 8px;text-align:left;background:transparent;border-color:transparent;min-height:33px;font-size:13px}.theme[aria-pressed=true]{border-color:#39445b;background:#1d2637}.theme[aria-pressed=false]{color:#a5adbc}.theme[aria-pressed=false] .dot{background:transparent}.theme .dot{width:8px;height:8px;border:1px solid var(--tone);border-radius:50%;background:var(--tone)}.count,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}.count{color:var(--quiet);font-size:12px}.rule{margin:19px 0;border:0;border-top:1px solid var(--line)}.legend{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:var(--quiet);font-size:12px}.legend li{display:flex;align-items:center;gap:9px}.key-note,.key-interest{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #c8d6e9;flex:none}.key-note{background:#c8d6e9}.edge-example{display:flex;gap:4px;width:22px;align-items:center;flex:none}.edge-example i{display:block;width:9px;background:#c0ccdf;border-radius:1px;height:1px}.edge-example i+i{height:4px}.aside-note{margin-top:12px;color:var(--quiet);font-size:12px}
+.stage{position:relative;min-width:0;min-height:620px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#202c43 0%,#131d30 36%,var(--view) 69%)}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas.dragging{cursor:grabbing}.stage-head{position:absolute;top:15px;left:16px;right:16px;display:flex;align-items:start;justify-content:space-between;gap:6px;pointer-events:none}.viewport-label{display:inline-flex;align-items:center;gap:8px;color:#c0cce0;font:12px/1.5 var(--mono);letter-spacing:.075em}.viewport-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#a5c5ee;box-shadow:0 0 10px #a5c5ee70}.view-status{margin-top:3px;font-size:12px;color:var(--quiet)}.stage-tools{display:flex;gap:4px;pointer-events:auto}.stage-tools button{min-width:30px;min-height:31px;background:#141c2bdc;padding:3px 8px;font-size:12px}.stage-tools button:hover{background:#293750}.stage-tools .symbol{font:18px/1 var(--mono)}.stage-foot{position:absolute;bottom:13px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:8px;color:var(--quiet);font-size:12px;pointer-events:none}.stage-foot span{background:#0d1320dc;padding:3px 6px;border-radius:4px}.no-graph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:#dae5f6}.no-graph p{color:var(--quiet);margin-top:6px}.tooltip{position:absolute;background:#1a2334;border:1px solid #53637e;padding:7px 10px;border-radius:6px;color:var(--text);box-shadow:0 4px 20px #0006;pointer-events:none;font-size:12px;max-width:min(78%,255px);z-index:2}.tooltip strong{display:block}.tooltip span{color:var(--quiet)}
+.select-label{display:block;font-size:12px;color:var(--quiet);margin-bottom:5px}.node-select{width:100%;height:34px;padding:2px 8px}.detail{margin-top:15px}.intro{font-size:13px;color:#c2ccdd;margin:0 0 16px}.minor-title{margin:0 0 7px;font-size:12px;color:var(--quiet);font-weight:600}.links{display:grid;gap:3px;max-height:360px;overflow:auto;scrollbar-width:thin;padding:2px 3px 3px}.relation{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px 6px;text-align:left;background:transparent;border-color:transparent;font-size:12px;line-height:1.45}.relation .rel-mark{width:7px;height:7px;border-radius:50%;background:var(--tone);border:1px solid var(--tone)}.relation .rel-mark.hollow{background:none}.relation .number{color:#d8e3f6;font-size:12px;white-space:nowrap}.sel-kind{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--quiet)}.sel-kind i{width:8px;height:8px;border-radius:50%;background:var(--tone);border:1px solid var(--tone)}.sel-kind i.hollow{background:none}.sel-title{margin:5px 0 2px;font-size:20px;line-height:1.38;overflow-wrap:anywhere}.sel-meta{margin:0 0 16px;color:#c6d1e3;font-size:13px}.footer{display:flex;align-items:start;gap:10px 22px;justify-content:space-between;flex-wrap:wrap;padding:12px 0 0;font-size:12px;color:var(--quiet)}.footer p{max-width:72ch}.footer a{color:var(--accent);text-underline-offset:3px}.footer strong{color:#d3def0;font-weight:600}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1090px){.workspace{grid-template-columns:158px minmax(0,1fr) 235px}.rail,.inspector{padding-inline:11px}.stats{gap:14px}}
+@media(max-width:800px){.page{padding-top:20px}.mast{align-items:start;flex-wrap:wrap;gap:15px;margin-bottom:18px}.workspace{grid-template-columns:minmax(0,1fr) 228px}.rail{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.themes{grid-template-columns:repeat(4,minmax(0,1fr))}.rail .rule{margin:10px 0}.rail .legend{margin-top:5px;display:flex;flex-wrap:wrap;gap:8px 13px}.rail .aside-note{margin-top:7px}.stage{min-height:540px}.stats dd{font-size:21px}}
+@media(max-width:560px){.workspace{grid-template-columns:minmax(0,1fr)}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:420px}.inspector{border-left:0;border-top:1px solid var(--line)}.stage-head{left:9px;right:9px;top:10px}.stage-foot{left:5px;right:5px;bottom:8px}.stage-foot span{font-size:11px}.links{max-height:275px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <div><p class="kicker">《人生指南》小红书兴趣分析</p><h1>笔记与兴趣</h1><p class="subtitle">在三维关系图谱中探索每篇笔记的前八项读者兴趣。</p></div>
+    <dl class="stats" aria-label="当前可见数据"><div><dd id="note-count">—</dd><dt>篇笔记</dt></div><div><dd id="interest-count">—</dd><dt>类兴趣</dt></div><div><dd id="edge-count">—</dd><dt>条关联</dt></div></dl>
+  </header>
+  <div class="workspace">
+    <aside class="rail" aria-label="主题筛选与图例">
+      <div class="rail-head"><h2>笔记主题</h2><button id="all-themes" class="text-button" type="button">全不选</button></div>
+      <div id="themes" class="themes" aria-label="按主题筛选"></div>
+      <hr class="rule">
+      <h2>图例</h2>
+      <ul class="legend"><li><span class="key-note" aria-hidden="true"></span>笔记大小 · 总阅读量</li><li><span class="key-interest" aria-hidden="true"></span>兴趣大小 · 关联笔记数</li><li><span class="edge-example" aria-hidden="true"><i></i><i></i></span>线越粗 · 原始占比越高</li></ul>
+      <p class="aside-note">线色取自笔记主题。两类节点大小分别缩放，不能直接比较。</p>
+    </aside>
+    <section id="stage" class="stage" aria-label="三维关系图谱">
+      <canvas id="graph" tabindex="0" aria-label="三维关系图。方向键旋转，加减号缩放，零键复位，退出键清除聚焦。可在查看节点面板选择任意节点。">当前浏览器无法显示 Canvas。仍可在「查看节点」面板查看数据。</canvas>
+      <div class="stage-head">
+        <div><div class="viewport-label">三维视图</div><div id="view-status" class="view-status">全图</div></div>
+        <div class="stage-tools"><button id="zoom-out" class="symbol" aria-label="缩小" type="button">−</button><button id="zoom-in" class="symbol" aria-label="放大" type="button">+</button><button id="reset-view" type="button">复位视角</button></div>
+      </div>
+      <div class="stage-foot"><span>拖动旋转 · 滚轮或 ＋/− 缩放 · 点击聚焦</span><span id="zoom-value" class="number">100%</span></div>
+      <div id="no-graph" class="no-graph" hidden><strong>暂无可见笔记</strong><p>在左侧开启一个主题，或点击「全选」。</p></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </section>
+    <aside class="inspector" aria-label="节点详情">
+      <div class="inspector-head"><h2>查看节点</h2><button id="clear-selection" class="text-button" type="button" hidden>清除聚焦</button></div>
+      <label for="node-select" class="select-label">按兴趣名称或笔记标题定位</label>
+      <select id="node-select" class="node-select"></select>
+      <div id="detail" class="detail"></div>
+      <span id="announcement" class="sr-only" aria-live="polite"></span>
+    </aside>
+  </div>
+  <footer class="footer"><p>来源：<a href="组间分析-数据明细表.xlsx">组间分析-数据明细表.xlsx</a> · Sheet1 · A1:C38 / P1:P38 / AE1:AT38</p><p><strong>口径：</strong>无连线仅表示未进入该笔记记录的前八项，不代表占比为零。连线长度由布局决定，不代表相似度。</p></footer>
+</main>
+<script id="source-data" type="application/json">
+[[1,"医疗健康","第一章不要早死",573,[["影视",11],["生活记录",10],["娱乐",10],["美食",9],["情感",6],["时尚",4],["家居家装",4],["二次元",2]]],[2,"医疗健康","第二章不要慢死",889,[["生活记录",11],["影视",11],["美食",9],["情感",8],["娱乐",8],["家居家装",5],["二次元",4],["时尚",4]]],[16,"医疗健康","第十六章得了慢性病后怎么活",109,[["健康",11],["生活记录",10],["娱乐",7],["情感",6],["社科",5],["美食",5],["影视",5],["家居家装",3]]],[24,"医疗健康","第二十四章看病少走弯路",371,[["社科",9],["美食",8],["影视",7],["健康",6],["情感",5],["家居家装",5],["娱乐",5],["生活记录",5]]],[28,"医疗健康","第二十八章别为外形搞坏身体",105,[["生活记录",9],["美食",7],["情感",7],["影视",6],["娱乐",5],["健身减肥",5],["美妆",5],["时尚",4]]],[34,"医疗健康","第三十四章常备药别吃出事",510,[["美食",10],["影视",9],["生活记录",8],["娱乐",7],["家居家装",6],["健康",5],["社科",5],["情感",3]]],[39,"医疗健康","第三十九章上夜班为什么伤人",832,[["生活记录",15],["娱乐",11],["美食",9],["影视",8],["职场",6],["时尚",4],["情感",3],["二次元",3]]],[3,"钱与精力","第三章不要浪费精力",187,[["生活记录",11],["影视",8],["美食",8],["娱乐",8],["情感",8],["家居家装",6],["时尚",6],["美妆",3]]],[4,"钱与精力","第四章不要浪费时间",302,[["影视",10],["生活记录",9],["娱乐",9],["情感",7],["美食",6],["教育",5],["二次元",4],["人文",2]]],[5,"钱与精力","第五章不要浪费钱",773,[["生活记录",13],["影视",10],["娱乐",8],["美食",7],["情感",7],["商业财经",5],["二次元",4],["家居家装",4]]],[7,"钱与精力","第七章没钱怎么活",123,[["生活记录",10],["影视",8],["娱乐",8],["情感",7],["美食",6],["家居家装",4],["社科",4],["商业财经",3]]],[15,"钱与精力","第十五章租房与买房",204,[["生活记录",11],["影视",8],["娱乐",8],["家居家装",7],["美食",7],["商业财经",7],["情感",5],["二次元",3]]],[22,"钱与精力","第二十二章怎么放松",925,[["生活记录",11],["娱乐",9],["影视",9],["美食",8],["情感",6],["时尚",5],["家居家装",4],["美妆",4]]],[10,"婚恋生育","第十章恋爱和结婚划不划算",1784,[["情感",12],["影视",8],["娱乐",8],["生活记录",8],["美食",7],["二次元",4],["时尚",4],["职场",3]]],[18,"婚恋生育","第十八章养孩子划不划算",528,[["影视",9],["美食",8],["母婴",7],["情感",7],["生活记录",7],["娱乐",6],["二次元",4],["家居家装",3]]],[27,"婚恋生育","第二十七章从怀孕到生产",819,[["母婴",10],["美食",9],["影视",8],["娱乐",7],["生活记录",5],["二次元",5],["情感",4],["家居家装",3]]],[35,"婚恋生育","第三十五章结婚前的5笔账",711,[["娱乐",10],["情感",10],["生活记录",10],["美食",8],["影视",8],["家居家装",5],["时尚",4],["美妆",3]]],[41,"婚恋生育","第四十一章生孩子前后要办的事",182,[["母婴",10],["娱乐",10],["影视",10],["美食",9],["生活记录",8],["情感",5],["萌娃",2],["家居家装",2]]],[17,"家庭照护","第十七章家有老人",658,[["情感",9],["影视",8],["生活记录",7],["美食",7],["娱乐",7],["社科",5],["家居家装",5],["健康",4]]],[25,"家庭照护","第二十五章人走之后",431,[["生活记录",10],["影视",8],["娱乐",8],["情感",7],["美食",6],["社科",6],["健康",6],["家居家装",4]]],[29,"家庭照护","第二十九章重大打击之后",2268,[["生活记录",12],["情感",11],["影视",10],["娱乐",10],["美食",7],["时尚",4],["家居家装",4],["健康",3]]],[30,"家庭照护","第三十章上学以后的孩子",311,[["教育",10],["娱乐",7],["影视",7],["生活记录",7],["美食",7],["二次元",6],["情感",5],["兴趣爱好",4]]],[33,"家庭照护","第三十三章残疾之后怎么活",2688,[["生活记录",15],["娱乐",9],["影视",8],["美食",7],["二次元",5],["教育",4],["兴趣爱好",3],["情感",3]]],[13,"公共安全","第十三章紧急情况先做什么",104,[["生活记录",9],["影视",7],["情感",7],["美食",6],["社科",6],["娱乐",5],["二次元",4],["家居家装",3]]],[21,"公共安全","第二十一章出国游与境外安全",161,[["旅游",9],["生活记录",8],["美食",8],["影视",8],["娱乐",7],["社科",5],["时尚",4],["情感",3]]],[36,"公共安全","第三十六章家庭应急装备清单",600,[["生活记录",11],["美食",10],["影视",9],["娱乐",8],["家居家装",7],["社科",6],["情感",3],["时尚",3]]],[37,"公共安全","第三十七章倒地的陌生人",834,[["二次元",15],["兴趣爱好",10],["生活记录",8],["游戏",7],["社科",6],["搞笑",6],["教育",5],["宠物",5]]],[12,"个人发展","第十二章创业与做生意",157,[["职场",8],["美食",8],["影视",8],["生活记录",6],["娱乐",6],["二次元",6],["情感",6],["家居家装",4]]],[19,"个人发展","第十九章在职、离职与工伤",96,[["娱乐",9],["影视",9],["生活记录",8],["情感",7],["美食",6],["职场",5],["二次元",4],["社科",4]]],[23,"个人发展","第二十三章学什么技能划算",455,[["职场",8],["影视",8],["美食",7],["娱乐",7],["生活记录",6],["情感",5],["教育",5],["二次元",5]]],[31,"个人发展","第三十一章十八岁之后的路",272,[["影视",8],["生活记录",8],["娱乐",7],["情感",7],["美食",6],["二次元",6],["教育",5],["职场",4]]],[32,"个人发展","第三十二章出国留学",134,[["教育",9],["影视",8],["二次元",7],["美食",7],["生活记录",7],["娱乐",7],["情感",5],["社科",3]]],[40,"个人发展","第四十章被裁之后先做什么",1056,[["娱乐",11],["生活记录",11],["职场",10],["影视",9],["美食",8],["旅游",3],["情感",3],["商业财经",2]]],[43,"个人发展","第四十三章换工作/城市前要算的账",216,[["生活记录",13],["职场",11],["影视",7],["娱乐",7],["美食",6],["情感",5],["商业财经",5],["家居家装",4]]],[9,"法律安全","第九章普通人易踩的红线",719,[["生活记录",10],["影视",9],["娱乐",8],["美食",6],["家居家装",5],["二次元",5],["情感",5],["社科",4]]],[11,"法律安全","第十一章程序员易踩的红线",117,[["生活记录",10],["职场",9],["二次元",9],["科技数码",7],["情感",6],["影视",4],["社科",4],["教育",4]]],[14,"法律安全","第十四章账号与信息安全",331,[["生活记录",9],["影视",8],["科技数码",6],["娱乐",6],["美食",5],["社科",5],["二次元",4],["家居家装",4]]]]
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const rows = JSON.parse(byId('source-data').textContent);
+const palette = new Map([
+  ['医疗健康','#7fdfbb'],['个人发展','#aac1ff'],['钱与精力','#ffd17d'],['婚恋生育','#ff9aba'],
+  ['家庭照护','#c7a3fd'],['公共安全','#86dbf0'],['法律安全','#ffa788']
+]);
+const neutral = '#edf2fd', compare = new Intl.Collator('zh-CN'), number = new Intl.NumberFormat('zh-CN');
+const themeList = [...new Set(rows.map(row => row[1]))];
+const noteNodes = [], interestMap = new Map(), links = [];
+// 表内占比按百分点存储，直接保留，不把前八项再归一化。
+for (const [id, theme, title, reads, entries] of rows) {
+  const note = {id:`n:${id}`, type:'note', code:id, title, theme, reads, color:palette.get(theme) || '#b8c6db', edges:[]};
+  noteNodes.push(note);
+  for (const [name, share] of entries) {
+    if (!interestMap.has(name)) interestMap.set(name, {id:`i:${name}`, type:'interest', title:name, color:neutral, edges:[]});
+    const interest = interestMap.get(name);
+    const link = {note, interest, share};
+    note.edges.push(link); interest.edges.push(link); links.push(link);
+  }
+}
+const interestNodes = [...interestMap.values()];
+const nodes = [...noteNodes, ...interestNodes], nodeMap = new Map(nodes.map(n => [n.id,n]));
+const maxReads = Math.max(...noteNodes.map(n => n.reads));
+const maxDegree = Math.max(...interestNodes.map(n => n.edges.length));
+const maxShare = Math.max(...links.map(e => e.share));
+const noteCountByTheme = new Map(themeList.map(theme => [theme,noteNodes.filter(n => n.theme === theme).length]));
+const activeThemes = new Set(themeList), themeButtons = new Map();
+const canvas = byId('graph'), stage = byId('stage'), ctx = canvas.getContext('2d');
+const select = byId('node-select'), detail = byId('detail'), tip = byId('tooltip');
+const startView = {yaw:-0.36,pitch:0.24,zoom:1};
+let visibleNotes, visibleInterests, visibleNodes, visibleLinks, visibleSet, degree;
+let selection = null, neighbors = new Set(), hover = null, drag = null;
+let w = 0, h = 0, scale = 1, frame = 0, projections = [], labelHits = [];
+let {yaw,pitch,zoom} = startView;
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const pct = share => `${number.format(share)}%`;
+const size = (n) => n.type === 'note' ? 3.1 + 7.2 * Math.sqrt(n.reads / maxReads) : 3.8 + 8.4 * Math.sqrt(degree.get(n) / maxDegree);
+const thickness = share => .38 + 2.15 * share / maxShare;
+
+// 先按黄金角分布在球体上，再迭代排斥力、等权弹簧与球形边界约束。
+// 占比不参与布局；筛选不会重排节点，因此可持续跟踪空间位置。
+function layout() {
+  const N = nodes.length, angle = Math.PI * (3 - Math.sqrt(5));
+  const p = i => {
+    const y = 1 - 2 * (i + .5) / N, ring = Math.sqrt(1 - y*y), t = i * angle;
+    const r = .82 + .12 * Math.sin(i * 14.67);
+    return [r * ring * Math.cos(t), r*y, r * ring * Math.sin(t)];
+  };
+  nodes.forEach((n,i) => {n.pos = p(i); n.force = [0,0,0]; n.vel = [0,0,0];});
+  for (let k = 0; k < 280; k++) {
+    for (const n of nodes) n.force.fill(0);
+    for (let i = 0; i < N; i++) for (let j = i+1; j < N; j++) {
+      const a = nodes[i], b = nodes[j], dx = a.pos[0]-b.pos[0], dy = a.pos[1]-b.pos[1], dz = a.pos[2]-b.pos[2];
+      const d2 = dx*dx+dy*dy+dz*dz, f = .009 / ((d2+.025)*Math.sqrt(d2+.0025));
+      a.force[0]+=dx*f; a.force[1]+=dy*f; a.force[2]+=dz*f;
+      b.force[0]-=dx*f; b.force[1]-=dy*f; b.force[2]-=dz*f;
+    }
+    for (const {note:a,interest:b} of links) {
+      const dx = b.pos[0]-a.pos[0], dy = b.pos[1]-a.pos[1], dz = b.pos[2]-a.pos[2];
+      const d = Math.hypot(dx,dy,dz), f = .091 * (d-.64) / Math.max(d,.001);
+      a.force[0]+=dx*f; a.force[1]+=dy*f; a.force[2]+=dz*f;
+      b.force[0]-=dx*f; b.force[1]-=dy*f; b.force[2]-=dz*f;
+    }
+    const step = .19 + .24*(1-k/280);
+    for (const {pos,force,vel} of nodes) {
+      const r = Math.hypot(...pos), restraint = .10 + Math.max(0,r-.90)*1.45;
+      for (let d=0; d<3; d++) {
+        vel[d] = .68*vel[d] + step*(force[d]-pos[d]*restraint);
+        pos[d] += clamp(vel[d],-.095,.095)*step;
+      }
+    }
+  }
+  const radius = Math.max(...nodes.map(n => Math.hypot(...n.pos)));
+  for (const n of nodes) n.pos = n.pos.map(v => .99*v/radius);
+}
+
+function text(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  el.textContent = value;
+  return el;
+}
+function dot(cls, color) {
+  const el = document.createElement('i'); el.className = cls; el.style.setProperty('--tone',color); el.setAttribute('aria-hidden','true'); return el;
+}
+function relation(node, value) {
+  const btn = text('button','','relation'); btn.type = 'button';
+  btn.dataset.node = node.id;
+  const label = node.type === 'note' ? `#${node.code} ${node.title}` : node.title;
+  btn.append(dot(`rel-mark${node.type === 'interest' ? ' hollow' : ''}`,node.color),text('span',label),text('span',value,'number'));
+  btn.addEventListener('click',()=>{focusNode(node); select.focus({preventScroll:true});});
+  return btn;
+}
+for (const theme of themeList) {
+  const b = text('button','','theme'); b.type = 'button';
+  b.style.setProperty('--tone', palette.get(theme) || '#b8c6db');
+  b.append(dot('dot',palette.get(theme) || '#b8c6db'),text('span',theme),text('span',noteCountByTheme.get(theme),'count'));
+  b.addEventListener('click',()=>{if (activeThemes.has(theme)) activeThemes.delete(theme); else activeThemes.add(theme); updateFilter();});
+  themeButtons.set(theme,b); byId('themes').append(b);
+}
+byId('all-themes').addEventListener('click',()=>{
+  if (activeThemes.size === themeList.length) activeThemes.clear(); else themeList.forEach(t=>activeThemes.add(t));
+  updateFilter();
+});
+function updateFilter() {
+  visibleNotes = noteNodes.filter(n=>activeThemes.has(n.theme));
+  visibleLinks = links.filter(e=>activeThemes.has(e.note.theme));
+  degree = new Map();
+  for (const {interest} of visibleLinks) degree.set(interest,(degree.get(interest)||0)+1);
+  visibleInterests = interestNodes.filter(n=>degree.has(n));
+  visibleNodes = [...visibleNotes,...visibleInterests]; visibleSet = new Set(visibleNodes);
+  for (const [theme,b] of themeButtons) b.setAttribute('aria-pressed',activeThemes.has(theme));
+  byId('all-themes').textContent = activeThemes.size === themeList.length ? '全不选' : '全选';
+  byId('note-count').textContent = number.format(visibleNotes.length);
+  byId('interest-count').textContent = number.format(visibleInterests.length);
+  byId('edge-count').textContent = number.format(visibleLinks.length);
+  byId('no-graph').hidden = visibleNodes.length > 0;
+  select.replaceChildren(new Option(visibleNodes.length ? '选择节点…' : '没有可见节点',''));
+  select.disabled = !visibleNodes.length;
+  for (const [group,items] of [['兴趣',[...visibleInterests].sort((a,b)=>compare.compare(a.title,b.title))],['笔记',[...visibleNotes].sort((a,b)=>a.code-b.code)]]) {
+    const options = document.createElement('optgroup'); options.label = group;
+    for (const n of items) options.append(new Option(n.type==='note' ? `#${n.code} ${n.title}` : n.title,n.id));
+    select.append(options);
+  }
+  hideTip(); focusNode(visibleSet.has(selection) ? selection : null);
+}
+function focusNode(node) {
+  selection = node && visibleSet.has(node) ? node : null;
+  neighbors = new Set(selection ? [selection] : []);
+  select.value = selection?.id || '';
+  byId('clear-selection').hidden = !selection;
+  detail.replaceChildren();
+  if (selection) {
+    const matched = selection.edges.filter(e=>activeThemes.has(e.note.theme)).sort((a,b)=>b.share-a.share || a.note.code-b.note.code);
+    for (const {note,interest} of matched) neighbors.add(selection.type === 'note' ? interest : note);
+    const kind = text('div','','sel-kind'); kind.append(dot(selection.type === 'interest' ? 'hollow' : '',selection.color),text('span',selection.type === 'note' ? `笔记 #${selection.code} · ${selection.theme}` : '兴趣'));
+    const meta = selection.type === 'note' ? `总阅读量 ${number.format(selection.reads)}` : `当前关联 ${degree.get(selection)} 篇 · 全部主题 ${selection.edges.length} 篇`;
+    const list = text('div','','links');
+    for (const e of matched) list.append(relation(selection.type==='note' ? e.interest : e.note,pct(e.share)));
+    detail.append(kind,text('h3',selection.title,'sel-title'),text('p',meta,'sel-meta'),text('h3',selection.type==='note' ? '前八项兴趣 · 原始占比' : '关联笔记 · 各笔记的原始占比','minor-title'),list);
+    byId('view-status').textContent = `聚焦 · ${matched.length} 条关联`;
+    byId('announcement').textContent = `已聚焦 ${selection.title}，${matched.length} 条关联。`;
+  } else {
+    byId('view-status').textContent = visibleNodes.length ? (activeThemes.size === themeList.length ? '全图' : `已选 ${activeThemes.size} 个主题`) : '未选主题';
+    byId('announcement').textContent = `当前可见 ${visibleNotes.length} 篇笔记、${visibleInterests.length} 类兴趣、${visibleLinks.length} 条关联。`;
+    if (visibleNodes.length) {
+      const top = [...visibleInterests].sort((a,b)=>degree.get(b)-degree.get(a)||compare.compare(a.title,b.title)).slice(0,6);
+      const list = text('div','','links');
+      for (const n of top) list.append(relation(n,`${degree.get(n)} 篇`));
+      detail.append(text('p','点击图中的节点，只高亮与它直接相连的关系。也可以从下方进入。','intro'),text('h3','关联笔记最多的兴趣','minor-title'),list);
+    } else detail.append(text('p','选择至少一个笔记主题后，即可查看节点。','intro'));
+  }
+  invalidate();
+}
+select.addEventListener('change',()=>focusNode(nodeMap.get(select.value)));
+byId('clear-selection').addEventListener('click',()=>{focusNode(null);select.focus({preventScroll:true});});
+
+// 将绕球体中心旋转后的三维坐标进行透视投影，深度只改变绘制，不改变指标口径。
+let cx, cy, radius, sy, cyaw, sx, cpitch;
+function project([a,b,c]) {
+  const x = a*cyaw + c*sy, u = c*cyaw-a*sy;
+  const y = b*cpitch-u*sx, z = b*sx+u*cpitch, p = 3.6/(3.6-z);
+  return {x:cx+x*radius*p,y:cy+y*radius*p,z,p};
+}
+const TAU = 2*Math.PI;
+const grid = [];
+// 背景经纬线跟随视角旋转，只作为空间参照，不是数据边。
+for (const lat of [-Math.PI/3,-Math.PI/6,0,Math.PI/6,Math.PI/3]) {
+  grid.push(Array.from({length:65},(_,i)=>{const a = i*TAU/64; return [Math.cos(lat)*Math.cos(a),Math.sin(lat),Math.cos(lat)*Math.sin(a)];}));
+}
+for (let j=0;j<6;j++) {
+  const lon = j*Math.PI/6;
+  grid.push(Array.from({length:65},(_,i)=>{const a=i*TAU/64;return [Math.cos(a)*Math.cos(lon),Math.sin(a),Math.cos(a)*Math.sin(lon)];}));
+}
+function draw() {
+  frame = 0;
+  if (!ctx || !w || !h) return;
+  ctx.setTransform(scale,0,0,scale,0,0); ctx.clearRect(0,0,w,h);
+  cx = w/2; cy = h*.51; radius = Math.max(28,Math.min(w*.437,h*.401))*zoom;
+  sy = Math.sin(yaw); cyaw = Math.cos(yaw); sx = Math.sin(pitch); cpitch = Math.cos(pitch);
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#a1b5d9'; ctx.lineWidth = 1;
+  for (const ring of grid) {
+    let a = project(ring[0]);
+    for (const pt of ring.slice(1)) {
+      const b = project(pt);
+      ctx.globalAlpha = a.z+b.z > 0 ? .092 : .040;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();a=b;
+    }
+  }
+  ctx.globalAlpha = .19; ctx.strokeStyle = '#8fa9cf';
+  ctx.beginPath();ctx.arc(cx,cy,radius*3.6/Math.sqrt(3.6*3.6-1),0,TAU);ctx.stroke();
+  const positions = new Map();
+  projections = visibleNodes.map(node=>{
+    const q = project(node.pos); q.r = size(node)*q.p*clamp(Math.sqrt(zoom),.78,1.35); q.node = node;
+    positions.set(node,q);return q;
+  }).sort((a,b)=>a.z-b.z);
+  const edges = visibleLinks.map(e=>({e,a:positions.get(e.note),b:positions.get(e.interest),bright:selection===e.note||selection===e.interest}));
+  edges.sort((p,q)=>Number(p.bright)-Number(q.bright) || (p.a.z+p.b.z-q.a.z-q.b.z));
+  for (const {e,a,b,bright} of edges) {
+    const depth = clamp(.83 + .11*(a.z+b.z),.65,1);
+    ctx.strokeStyle = e.note.color;ctx.lineWidth = thickness(e.share);
+    ctx.globalAlpha = (selection ? (bright ? .94 : .038) : .28) * depth;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+  for (const {node,x,y,z,r} of projections) {
+    const active = !selection || neighbors.has(node), special = node===selection || node===hover;
+    ctx.globalAlpha = active ? clamp(.91+.12*z,.72,1) : .20;
+    if (special) {
+      ctx.strokeStyle = node.color;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r+4,0,TAU);ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(x,y,r,0,TAU);
+    ctx.fillStyle = node.type === 'note' ? node.color : '#151e30';ctx.fill();
+    ctx.strokeStyle = node.type === 'note' ? '#10192b' : node.color;ctx.lineWidth = node.type === 'note' ? 1.05 : 1.45;ctx.stroke();
+  }
+  // 自动避让标签；优先显示聚焦节点与高关联兴趣，其他节点可悬停或选取查看。
+  labelHits = [];
+  const occupied = [{x:0,y:0,w,h:57},{x:0,y:h-40,w,h:40}];
+  const candidates = selection ? projections.filter(q=>neighbors.has(q.node)) : projections.filter(q=>q.node.type==='interest');
+  candidates.sort((a,b)=>{
+    const priority = q => q.node===selection ? 10000 : q.node.type==='interest' ? degree.get(q.node) : selection.edges.find(e=>e.note===q.node)?.share || 0;
+    return priority(b)-priority(a) || b.z-a.z;
+  });
+  const limit = selection ? 15 : (w < 460 ? 8 : 12);
+  ctx.font = `500 ${w<480?11:12}px "Microsoft YaHei UI",sans-serif`; ctx.textBaseline='middle';
+  for (const q of candidates) {
+    if (labelHits.length>=limit) break;
+    const n=q.node;
+    const label = n.type === 'note' ? (n===selection ? `#${n.code} ${[...n.title].slice(0,11).join('')}${[...n.title].length>11?'…':''}` : `#${n.code}`) : n.title;
+    const width=ctx.measureText(label).width+11, height=19;
+    let box=null;
+    for (const [x,y] of [[q.x+q.r+4,q.y-height/2],[q.x-q.r-width-4,q.y-height/2],[q.x-width/2,q.y-q.r-height-3],[q.x-width/2,q.y+q.r+3]]) {
+      if (x<3||x+width>w-3||y<2||y+height>h-2) continue;
+      if (occupied.some(a=>x<a.x+a.w+2&&x+width+2>a.x&&y<a.y+a.h+2&&y+height+2>a.y)) continue;
+      if (projections.some(p=>p!==q && p.x+p.r>=x && p.x-p.r<=x+width && p.y+p.r>=y && p.y-p.r<=y+height)) continue;
+      box={x,y,w:width,h:height,node:n};break;
+    }
+    if (!box) continue;
+    occupied.push(box);labelHits.push(box);
+    ctx.globalAlpha = n===selection ? .98 : .79;ctx.fillStyle='#101725';ctx.fillRect(box.x,box.y,box.w,box.h);
+    ctx.globalAlpha = 1;ctx.fillStyle=n===selection?n.color:'#dce6f7';ctx.fillText(label,box.x+5.5,box.y+box.h/2);
+  }
+  ctx.globalAlpha=1;
+}
+function invalidate(){if (!frame) frame=requestAnimationFrame(draw);}
+function resize(){
+  const r=stage.getBoundingClientRect();w=r.width;h=r.height;scale=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));invalidate();
+}
+function hit(event) {
+  const r = canvas.getBoundingClientRect(), x=event.clientX-r.left,y=event.clientY-r.top;
+  const box = labelHits.find(a=>visibleSet.has(a.node)&&x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h);
+  if (box) return box.node;
+  const dist = q => Math.hypot(q.x-x,q.y-y);
+  const pool = projections.filter(q=>visibleSet.has(q.node)&&dist(q)<=Math.max(10,q.r+3));
+  return pool.sort((a,b)=>dist(a)-dist(b) || b.z-a.z)[0]?.node || null;
+}
+function hideTip(){hover=null;tip.hidden=true;canvas.style.cursor='';invalidate();}
+function moveTip(event) {
+  const node=hit(event);
+  if (!node) { if (hover) hideTip(); return; }
+  if (node!==hover) {
+    hover=node;canvas.style.cursor='pointer';
+    const desc=node.type==='note'?`#${node.code} · ${node.theme} · ${number.format(node.reads)} 阅读`:`当前关联 ${degree.get(node)} 篇笔记`;
+    tip.replaceChildren(text('strong',node.title),text('span',desc));tip.hidden=false;invalidate();
+  }
+  const r=stage.getBoundingClientRect();
+  tip.style.left=`${clamp(event.clientX-r.left+14,4,Math.max(4,w-tip.offsetWidth-4))}px`;
+  tip.style.top=`${clamp(event.clientY-r.top+14,4,Math.max(4,h-tip.offsetHeight-4))}px`;
+}
+function setZoom(next){zoom=clamp(next,.58,2.6);byId('zoom-value').textContent=`${Math.round(zoom*100)}%`;byId('zoom-in').disabled=zoom>=2.6;byId('zoom-out').disabled=zoom<=.58;hideTip();}
+function resetView(){yaw=startView.yaw;pitch=startView.pitch;setZoom(startView.zoom);}
+byId('zoom-in').addEventListener('click',()=>setZoom(zoom*1.16));byId('zoom-out').addEventListener('click',()=>setZoom(zoom/1.16));byId('reset-view').addEventListener('click',resetView);
+canvas.addEventListener('wheel',e=>{e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?h:1);setZoom(zoom*Math.exp(clamp(-delta*.0014,-.4,.4)));},{passive:false});
+canvas.addEventListener('pointerdown',e=>{
+  if (!e.isPrimary || e.button!==0) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};canvas.setPointerCapture(e.pointerId);hideTip();
+});
+canvas.addEventListener('pointermove',e=>{
+  if (!drag) { if (e.pointerType!=='touch') moveTip(e);return; }
+  if (drag.id!==e.pointerId) return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if (!drag.moved && Math.hypot(dx,dy)<4) return;
+  drag.moved=true;canvas.classList.add('dragging');yaw=(drag.yaw+dx*.008)%TAU;pitch=clamp(drag.pitch-dy*.008,-1.5,1.5);invalidate();
+});
+function finishPointer(e,acceptClick){
+  if (!drag || drag.id!==e.pointerId) return;
+  const clicked=!drag.moved&&acceptClick;drag=null;canvas.classList.remove('dragging');
+  if (clicked) { const node=hit(e);focusNode(node===selection?null:node); }
+}
+canvas.addEventListener('pointerup',e=>finishPointer(e,true));canvas.addEventListener('pointercancel',e=>finishPointer(e,false));canvas.addEventListener('lostpointercapture',e=>finishPointer(e,false));canvas.addEventListener('pointerleave',hideTip);
+canvas.addEventListener('keydown',e=>{
+  switch(e.key){case 'ArrowLeft':yaw-=.16;break;case 'ArrowRight':yaw+=.16;break;case 'ArrowUp':pitch=clamp(pitch+.14,-1.5,1.5);break;case 'ArrowDown':pitch=clamp(pitch-.14,-1.5,1.5);break;
+    case '+':case '=':setZoom(zoom*1.16);break;case '-':setZoom(zoom/1.16);break;case '0':resetView();break;default:return;}
+  e.preventDefault();hideTip();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selection){focusNode(null);hideTip();}});
+layout();updateFilter();resize();new ResizeObserver(resize).observe(stage);
+</script>
+</body>
+</html>
