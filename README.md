@@ -248,32 +248,33 @@ CES 排名前 6 篇的笔记中，5 篇分别涉及法律风险识别、就医�
 
 ```
 HowToLiveBetter-Comic-Redbook/
-├── .gitattributes                               # Git 文件属性配置
-├── README.md                                    # 项目说明与使用指南
-├── LICENSE                                      # 许可证文件
-├── Comic_adaptation/                            # 原作与漫画改编成果
-│   ├── Comic_images/                            # 漫画图片
+├── .gitattributes                                 # Git 文件属性配置
+├── README.md                                      # 项目说明与使用指南
+├── LICENSE                                        # 漫画、源数据与报告许可证文件
+├── LICENSE-CODE                                   # 代码许可证文件
+├── Comic_adaptation/                              # 原作与漫画改编成果
+│   ├── Comic_images/                              # 漫画图片
 │   ├── 《高性价比人生指南》原版（2026-10-07）.pdf  # 漫画改编参考的原作
 │   ├── 《高性价比人生指南》漫画版.md               # 漫画版文档（Markdown）
 │   └── 《高性价比人生指南》漫画版.pdf              # 漫画版文档（PDF）
-├── project_code/                                # Python 项目代码
-│   ├── analysis_code/                           # 整体、组合和单篇笔记的分析与绘图脚本
-│   └── comic_code/                              # 分镜提示词生成与漫画图片生成脚本
-├── redbook_analysis/                            # 小红书笔记分析成果
-│   ├── analysis_data/                           # 分析明细表、图表数据、用户兴趣图谱
-│   ├── image_attachments/                       # 分析图表及报告配图
-│   ├── 基于《人生指南》对小红书用户兴趣的分析.md     # 分析报告（Markdown）
-│   └── 基于《人生指南》对小红书用户兴趣的分析.pdf    # 分析报告（PDF）
-└── SDD/                                         # 规范驱动开发（SDD）的过程文档
-    ├── AGENTS.md                                # AI 协作说明
-    ├── constitution.md                          # 项目原则与约束
-    ├── docx_extract_review.txt                  # Word 文档提取与审阅记录
-    ├── plan.md                                  # 实施计划
-    ├── spec.md                                  # 项目规范与需求说明
-    ├── tasks.md                                 # 任务清单
+├── project_code/                                  # Python 项目代码
+│   ├── analysis_code/                             # 整体、组合和单篇笔记的分析与绘图脚本
+│   └── comic_code/                                # 分镜提示词生成与漫画图片生成脚本
+├── redbook_analysis/                              # 小红书笔记分析成果
+│   ├── analysis_data/                             # 分析明细表、图表数据、用户兴趣图谱
+│   ├── image_attachments/                         # 分析图表及报告配图
+│   ├── 基于《人生指南》对小红书用户兴趣的分析.md   # 分析报告（Markdown）
+│   └── 基于《人生指南》对小红书用户兴趣的分析.pdf  # 分析报告（PDF）
+└── SDD/                                           # 规范驱动开发（SDD）的过程文档
+    ├── AGENTS.md                                  # AI 协作说明
+    ├── constitution.md                            # 项目原则与约束
+    ├── docx_extract_review.txt                    # Word 文档提取与审阅记录
+    ├── plan.md                                    # 实施计划
+    ├── spec.md                                    # 项目规范与需求说明
+    ├── tasks.md                                   # 任务清单
     ├── 阶段0开放问题登记.md                       # 前期尚待确认的问题
     ├── 阶段0样本覆盖基线.md                       # 前期样本范围与覆盖情况
-    └── 项目材料台账.md                           # 项目材料清单
+    └── 项目材料台账.md                            # 项目材料清单
 ```
 
 ## 3.1 流程简介
@@ -286,7 +287,7 @@ HowToLiveBetter-Comic-Redbook/
  
 **整体分析：** 独立读取 43 篇笔记的累计数据（小红书创作者中心下载表格后，需对表格进行适当处理，使表格格式与`笔记列表明细表.xlsx`一致），分析曝光、观看、封面点击率、CES 和涨粉转化。组合和单篇分析使用的是 37 篇笔记发布后约 14 天的详细数据，两者的统计口径不同。
 
-**SDD：** Constitution（项目原则）→ Specify（需求规则）→ Plan（技术计划）→ Tasks（任务清单）→ Implement（实现），相关内容可查看文章：https://mp.weixin.qq.com/s/ioN2dIlitDiOtrqbBvYP9A。
+**SDD：** Constitution（项目原则）→ Specify（需求规则）→ Plan（技术计划）→ Tasks（任务清单）→ Implement（实现），相关内容可查看文章：https://mp.weixin.qq.com/s/ioN2dIlitDiOtrqbBvYP9A 。
 
 ## 3.2 代码说明
 
