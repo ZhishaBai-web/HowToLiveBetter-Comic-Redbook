@@ -258,6 +258,7 @@ HowToLiveBetter-Comic-Redbook/
 │   ├── 《高性价比人生指南》漫画版.md               # 漫画版文档（Markdown）
 │   └── 《高性价比人生指南》漫画版.pdf              # 漫画版文档（PDF）
 ├── project_code/                                  # Python 项目代码
+│   ├── requirements.txt                           # Python 依赖清单
 │   ├── analysis_code/                             # 整体、组合和单篇笔记的分析与绘图脚本
 │   └── comic_code/                                # 分镜提示词生成与漫画图片生成脚本
 ├── redbook_analysis/                              # 小红书笔记分析成果
