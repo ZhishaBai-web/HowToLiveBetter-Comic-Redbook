@@ -26,7 +26,7 @@
 | 数据与图表     | [分析数据](redbook_analysis/analysis_data/) · [分析图表](redbook_analysis/image_attachments/)                           |
 | Python 脚本 | [数据分析与可视化代码](project_code/analysis_code/) · [漫画生成代码](project_code/comic_code/)                                  |
 
-# 2. 分析发现
+# 2. 主要的分析发现
 
 数据分析时，以《高性价比人生指南》漫画版在小红书发布的 43 篇笔记为对象，从整体、组合和单篇三个层级分析内容传播、用户互动、用户兴趣。整体分析使用 43 篇笔记的累计数据，组合、单篇分析使用 37 篇各自发布后约 14 天的详细数据。
 
