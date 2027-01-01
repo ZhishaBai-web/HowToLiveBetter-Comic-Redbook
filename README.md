@@ -256,9 +256,9 @@ HowToLiveBetter-Comic-Redbook/
 ├── LICENSE-CODE                                   # 代码许可证文件
 ├── Comic_adaptation/                              # 原作与漫画改编成果
 │   ├── Comic_images/                              # 漫画图片
-│   ├── 《高性价比人生指南》原版（2026-10-07）.pdf  # 漫画改编参考的原作
-│   ├── 《高性价比人生指南》漫画版.md               # 漫画版文档（Markdown）
-│   └── 《高性价比人生指南》漫画版.pdf              # 漫画版文档（PDF）
+│   ├── 《高性价比人生指南》原版（2026-10-07）.pdf   # 漫画改编参考的原作
+│   ├── 《高性价比人生指南》漫画版.md                # 漫画版文档（Markdown）
+│   └── 《高性价比人生指南》漫画版.pdf               # 漫画版文档（PDF）
 ├── project_code/                                  # Python 项目代码
 │   ├── requirements.txt                           # Python 依赖清单
 │   ├── analysis_code/                             # 整体、组合和单篇笔记的分析与绘图脚本
@@ -266,8 +266,8 @@ HowToLiveBetter-Comic-Redbook/
 ├── redbook_analysis/                              # 小红书笔记分析成果
 │   ├── analysis_data/                             # 分析明细表、图表数据、用户兴趣图谱
 │   ├── image_attachments/                         # 分析图表及报告配图
-│   ├── 基于《人生指南》对小红书用户兴趣的分析.md   # 分析报告（Markdown）
-│   └── 基于《人生指南》对小红书用户兴趣的分析.pdf  # 分析报告（PDF）
+│   ├── 基于《人生指南》对小红书用户兴趣的分析.md     # 分析报告（Markdown）
+│   └── 基于《人生指南》对小红书用户兴趣的分析.pdf    # 分析报告（PDF）
 └── SDD/                                           # 规范驱动开发（SDD）的过程文档
     ├── AGENTS.md                                  # AI 协作说明
     ├── constitution.md                            # 项目原则与约束
@@ -275,9 +275,9 @@ HowToLiveBetter-Comic-Redbook/
     ├── plan.md                                    # 实施计划
     ├── spec.md                                    # 项目规范与需求说明
     ├── tasks.md                                   # 任务清单
-    ├── 阶段0开放问题登记.md                       # 前期尚待确认的问题
-    ├── 阶段0样本覆盖基线.md                       # 前期样本范围与覆盖情况
-    └── 项目材料台账.md                            # 项目材料清单
+    ├── 阶段0开放问题登记.md                        # 前期尚待确认的问题
+    ├── 阶段0样本覆盖基线.md                        # 前期样本范围与覆盖情况
+    └── 项目材料台账.md                             # 项目材料清单
 ```
 
 ## 3.1 流程简介
